@@ -1,4 +1,5 @@
 import hashlib
+import csv
 
 
 def get_greeting():
@@ -9,8 +10,15 @@ def hash_string(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def greet_users(filename):
+    with open(filename, mode='r', newline='') as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            print(f"{get_greeting()} {row['Name']}")
+
+
 def main():
-    print(hash_string(get_greeting()))
+    greet_users('users.csv')
 
 
 if __name__ == "__main__":
